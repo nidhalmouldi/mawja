@@ -33,6 +33,10 @@
   li { margin: 4px 0; }
   .notes { white-space: pre-line; color: #DCE3EC; }
   code { font-size: 12px; word-break: break-all; color: var(--muted); }
+  details { margin-top: 14px; font-size: 15px; }
+  summary { cursor: pointer; color: var(--muted); }
+  details p { margin: 8px 0 4px; color: #C9D3E0; }
+  details code { display: block; text-align: left; }
   footer { margin-top: 36px; font-size: 14px; color: var(--muted); }
   a { color: #FF9A66; }
 </style>
@@ -75,9 +79,12 @@
       <li data-t="safety1">Android 7.0 ou plus récent.</li>
       <li data-t="safety2">Pas de compte, pas de publicité, aucune donnée personnelle collectée.</li>
       <li data-t="safety3">Android peut afficher un avertissement Play Protect pour une application installée hors Play Store : c'est normal.</li>
-      <li><span data-t="safety4">Empreinte SHA-256 du certificat de signature :</span><br>
-        <code>AB:17:18:48:53:DC:21:44:00:23:66:C4:CF:78:7B:B3:45:EC:51:AC:A2:88:CE:34:EF:64:7B:86:C1:F5:69:3B</code></li>
     </ul>
+    <details>
+      <summary data-t="advanced">Pour les utilisateurs avancés</summary>
+      <p data-t="safety4">Empreinte SHA-256 du certificat de signature, pour vérifier que l'APK vient bien de Mawja et n'a pas été modifié :</p>
+      <code dir="ltr">AB:17:18:48:53:DC:21:44:00:23:66:C4:CF:78:7B:B3:45:EC:51:AC:A2:88:CE:34:EF:64:7B:86:C1:F5:69:3B</code>
+    </details>
   </section>
 
   <footer>
@@ -102,7 +109,8 @@ const T = {
     safety1: 'Android 7.0 ou plus récent.',
     safety2: 'Pas de compte, pas de publicité, aucune donnée personnelle collectée.',
     safety3: "Android peut afficher un avertissement Play Protect pour une application installée hors Play Store : c'est normal.",
-    safety4: 'Empreinte SHA-256 du certificat de signature :',
+    advanced: 'Pour les utilisateurs avancés',
+    safety4: "Empreinte SHA-256 du certificat de signature, pour vérifier que l'APK vient bien de Mawja et n'a pas été modifié :",
     privacy: 'Politique de confidentialité',
   },
   en: {
@@ -121,7 +129,8 @@ const T = {
     safety1: 'Android 7.0 or later.',
     safety2: 'No account, no ads, no personal data collected.',
     safety3: 'Android may show a Play Protect warning for an app installed outside the Play Store: this is normal.',
-    safety4: 'SHA-256 fingerprint of the signing certificate:',
+    advanced: 'For advanced users',
+    safety4: "SHA-256 fingerprint of the signing certificate, to check that the APK really comes from Mawja and hasn't been modified:",
     privacy: 'Privacy policy',
   },
   ar: {
@@ -140,7 +149,8 @@ const T = {
     safety1: 'Android 7.0 أو أحدث.',
     safety2: 'لا حساب، لا إعلانات، ولا جمع لأي بيانات شخصية.',
     safety3: 'قد يعرض Android تحذير Play Protect لتطبيق مثبّت من خارج متجر Play: هذا أمر طبيعي.',
-    safety4: 'بصمة SHA-256 لشهادة التوقيع:',
+    advanced: 'للمستخدمين المتقدّمين',
+    safety4: 'بصمة SHA-256 لشهادة التوقيع، للتحقق من أن ملف APK صادر فعلًا عن Mawja ولم يُعدَّل:',
     privacy: 'سياسة الخصوصية',
   },
 };
