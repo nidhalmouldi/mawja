@@ -4,30 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mawja – Radios du monde</title>
-<meta name="description" content="Mawja : des milliers de radios du monde entier, en direct et gratuitement.">
+<meta name="description" content="Mawja : des milliers de radios du monde entier, en direct et gratuitement. Téléchargez l'application Android.">
 <link rel="icon" href="icon-512.png">
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
-         background: radial-gradient(circle at 20% 0%, rgba(255,122,61,.35), transparent 45%),
-                     radial-gradient(circle at 90% 5%, rgba(232,69,107,.3), transparent 45%), #0B1726;
-         color: #E6ECF3; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { padding: 40px 24px; max-width: 560px; }
-  img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-  h1 { font-size: 40px; margin: 20px 0 4px; }
-  p { margin: 6px 0; color: #C9D3E0; }
-  .links { margin-top: 32px; }
+  :root { color-scheme: dark; --orange: #FF7A3D; --coral: #E8456B; --muted: #AEB9C8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #E6ECF3;
+         background: radial-gradient(circle at 15% 0%, rgba(255,122,61,.33), transparent 45%),
+                     radial-gradient(circle at 90% 5%, rgba(232,69,107,.28), transparent 45%), #0B1726;
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 40px 22px 56px; text-align: center; }
+  nav.lang { text-align: end; font-size: 14px; }
+  nav.lang button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 4px 6px; }
+  nav.lang button[aria-current="true"] { color: #fff; font-weight: 700; }
+  .logo { width: 112px; height: 112px; border-radius: 26px; margin-top: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  h1 { font-size: 40px; margin: 18px 0 2px; }
+  .tagline { color: #C9D3E0; margin: 0 0 28px; }
+  .download { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 18px;
+              color: #fff; text-decoration: none; font-weight: 800; font-size: 19px;
+              background: linear-gradient(90deg, var(--orange), var(--coral)); box-shadow: 0 12px 30px rgba(232,69,107,.35); }
+  .download[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .download svg { width: 24px; height: 24px; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; min-height: 22px; }
+  section { text-align: start; margin-top: 36px; padding: 20px 22px; border-radius: 20px;
+            background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  h2 { font-size: 18px; margin: 0 0 8px; color: var(--orange); }
+  ol, ul { margin: 0; padding-inline-start: 22px; }
+  li { margin: 4px 0; }
+  .notes { white-space: pre-line; color: #DCE3EC; }
+  code { font-size: 12px; word-break: break-all; color: var(--muted); }
+  footer { margin-top: 36px; font-size: 14px; color: var(--muted); }
   a { color: #FF9A66; }
 </style>
 </head>
 <body>
 <main>
-  <img src="icon-512.png" alt="Logo Mawja">
+  <nav class="lang" aria-label="Langue / Language">
+    <button data-set-lang="fr">Français</button>
+    <button data-set-lang="en">English</button>
+    <button data-set-lang="ar">العربية</button>
+  </nav>
+  <img class="logo" src="icon-512.png" alt="Mawja">
   <h1>Mawja</h1>
-  <p>Des milliers de radios du monde entier, en direct et gratuitement.</p>
-  <p lang="en">Thousands of radio stations from around the world, live and free.</p>
-  <p lang="ar" dir="rtl">آلاف الإذاعات من حول العالم، بثّ مباشر ومجاني.</p>
-  <p class="links"><a href="privacy/">Politique de confidentialité · Privacy policy · سياسة الخصوصية</a></p>
+  <p class="tagline" data-t="tagline">Des milliers de radios du monde entier, en direct et gratuitement.</p>
+
+  <a id="download" class="download" href="https://github.com/nidhalmouldi/mawja/releases/latest/download/mawja.apk">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+    <span data-t="download">Télécharger pour Android</span>
+  </a>
+  <div class="meta" id="meta" aria-live="polite"></div>
+
+  <section id="notes-box" hidden>
+    <h2 data-t="whatsNew">Nouveautés</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section>
+    <h2 data-t="installTitle">Installation</h2>
+    <ol>
+      <li data-t="step1">Touchez « Télécharger pour Android » depuis votre téléphone.</li>
+      <li data-t="step2">Ouvrez le fichier mawja.apk téléchargé.</li>
+      <li data-t="step3">Si Android le demande, autorisez l'installation d'applications depuis votre navigateur, puis touchez « Installer ».</li>
+    </ol>
+    <p data-t="update" style="margin:12px 0 0;color:var(--muted);font-size:15px">Pour mettre à jour, téléchargez la nouvelle version et installez-la par-dessus : vos favoris sont conservés.</p>
+  </section>
+
+  <section>
+    <h2 data-t="safetyTitle">Sécurité</h2>
+    <ul>
+      <li data-t="safety1">Android 7.0 ou plus récent.</li>
+      <li data-t="safety2">Pas de compte, pas de publicité, aucune donnée personnelle collectée.</li>
+      <li data-t="safety3">Android peut afficher un avertissement Play Protect pour une application installée hors Play Store : c'est normal.</li>
+      <li><span data-t="safety4">Empreinte SHA-256 du certificat de signature :</span><br>
+        <code>AB:17:18:48:53:DC:21:44:00:23:66:C4:CF:78:7B:B3:45:EC:51:AC:A2:88:CE:34:EF:64:7B:86:C1:F5:69:3B</code></li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="privacy/" data-t="privacy">Politique de confidentialité</a>
+  </footer>
 </main>
+<script>
+const T = {
+  fr: {
+    title: 'Mawja – Radios du monde',
+    tagline: 'Des milliers de radios du monde entier, en direct et gratuitement.',
+    download: 'Télécharger pour Android',
+    soon: 'Première version bientôt disponible.',
+    meta: (v, d, s) => `Version ${v} · ${d} · ${s} Mo`,
+    whatsNew: 'Nouveautés',
+    installTitle: 'Installation',
+    step1: 'Touchez « Télécharger pour Android » depuis votre téléphone.',
+    step2: 'Ouvrez le fichier mawja.apk téléchargé.',
+    step3: "Si Android le demande, autorisez l'installation d'applications depuis votre navigateur, puis touchez « Installer ».",
+    update: 'Pour mettre à jour, téléchargez la nouvelle version et installez-la par-dessus : vos favoris sont conservés.',
+    safetyTitle: 'Sécurité',
+    safety1: 'Android 7.0 ou plus récent.',
+    safety2: 'Pas de compte, pas de publicité, aucune donnée personnelle collectée.',
+    safety3: "Android peut afficher un avertissement Play Protect pour une application installée hors Play Store : c'est normal.",
+    safety4: 'Empreinte SHA-256 du certificat de signature :',
+    privacy: 'Politique de confidentialité',
+  },
+  en: {
+    title: 'Mawja – World Radio',
+    tagline: 'Thousands of radio stations from around the world, live and free.',
+    download: 'Download for Android',
+    soon: 'First version coming soon.',
+    meta: (v, d, s) => `Version ${v} · ${d} · ${s} MB`,
+    whatsNew: "What's new",
+    installTitle: 'How to install',
+    step1: 'Tap "Download for Android" on your phone.',
+    step2: 'Open the downloaded mawja.apk file.',
+    step3: 'If Android asks, allow installing apps from your browser, then tap "Install".',
+    update: 'To update, download the new version and install it over the old one: your favorites are kept.',
+    safetyTitle: 'Safety',
+    safety1: 'Android 7.0 or later.',
+    safety2: 'No account, no ads, no personal data collected.',
+    safety3: 'Android may show a Play Protect warning for an app installed outside the Play Store: this is normal.',
+    safety4: 'SHA-256 fingerprint of the signing certificate:',
+    privacy: 'Privacy policy',
+  },
+  ar: {
+    title: 'Mawja – إذاعات العالم',
+    tagline: 'آلاف الإذاعات من حول العالم، بثّ مباشر ومجاني.',
+    download: 'تنزيل لأجهزة Android',
+    soon: 'الإصدار الأول متاح قريبًا.',
+    meta: (v, d, s) => `الإصدار ${v} · ${d} · ${s} م.ب`,
+    whatsNew: 'الجديد',
+    installTitle: 'طريقة التثبيت',
+    step1: 'اضغط على «تنزيل لأجهزة Android» من هاتفك.',
+    step2: 'افتح ملف mawja.apk الذي تم تنزيله.',
+    step3: 'إذا طلب Android ذلك، اسمح بتثبيت التطبيقات من متصفحك، ثم اضغط على «تثبيت».',
+    update: 'للتحديث، نزّل الإصدار الجديد وثبّته فوق القديم: تبقى مفضلتك محفوظة.',
+    safetyTitle: 'الأمان',
+    safety1: 'Android 7.0 أو أحدث.',
+    safety2: 'لا حساب، لا إعلانات، ولا جمع لأي بيانات شخصية.',
+    safety3: 'قد يعرض Android تحذير Play Protect لتطبيق مثبّت من خارج متجر Play: هذا أمر طبيعي.',
+    safety4: 'بصمة SHA-256 لشهادة التوقيع:',
+    privacy: 'سياسة الخصوصية',
+  },
+};
+const LANGS = Object.keys(T);
+function pickLang() {
+  const saved = localStorage.getItem('mawja.lang');
+  if (LANGS.includes(saved)) return saved;
+  for (const l of navigator.languages || [navigator.language]) {
+    const code = (l || '').slice(0, 2).toLowerCase();
+    if (LANGS.includes(code)) return code;
+  }
+  return 'en';
+}
+let lang = pickLang();
+let release = null; // dernière version (API GitHub), ou false si aucune
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-current', b.dataset.setLang === lang));
+  const meta = document.getElementById('meta');
+  const btn = document.getElementById('download');
+  if (release === false) {
+    meta.textContent = t.soon;
+    btn.setAttribute('aria-disabled', 'true');
+  } else if (release) {
+    const apk = release.assets.find(a => a.name === 'mawja.apk');
+    const date = new Date(release.published_at).toLocaleDateString(lang === 'ar' ? 'ar-TN' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
+    const size = apk ? (apk.size / 1048576).toFixed(0) : '?';
+    meta.textContent = t.meta(release.tag_name.replace(/^v/, ''), date, size);
+    btn.removeAttribute('aria-disabled');
+    const notes = (release.body || '').trim();
+    document.getElementById('notes').textContent = notes;
+    document.getElementById('notes-box').hidden = !notes;
+  }
+}
+document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.setLang; localStorage.setItem('mawja.lang', lang); render();
+}));
+render();
+// Version, date et taille de la dernière version publiée. En cas d'échec
+// (hors ligne, limite de l'API), le bouton reste utilisable.
+fetch('https://api.github.com/repos/nidhalmouldi/mawja/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+  .then(r => r.status === 404 ? false : (r.ok ? r.json() : null))
+  .then(data => { if (data !== null) { release = data; render(); } })
+  .catch(() => {});
+</script>
 </body>
 </html>
