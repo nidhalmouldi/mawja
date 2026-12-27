@@ -45,3 +45,24 @@ Pages).
 
 Deux stations sponsorisées au plus sont affichées à la fois, dans l'ordre du fichier.
 Une entrée mal écrite est ignorée, sans bloquer les autres.
+
+## Logos des stations
+
+Beaucoup de stations n'ont pas de logo dans Radio Browser (deux sur trois en Tunisie).
+L'app complète avec `logos.json`, qu'elle lit à chaque lancement :
+
+- `logos.json` : **généré**, ne pas modifier à la main. Le workflow « Index des
+  logos » du dépôt de l'app le reconstruit chaque lundi : pour chaque station
+  populaire dont le logo est absent, mort ou flou, il récupère celui de son site
+  (icône d'écran d'accueil, sinon image de partage).
+- `logos-manual.json` : logos choisis **à la main**, toujours prioritaires.
+
+```json
+{"logos": {"identifiant Radio Browser": "https://nidhalmouldi.github.io/mawja/logos/ma-radio.png"}}
+```
+
+Le rapport de chaque exécution du workflow (onglet *Actions* du dépôt de l'app) liste,
+par pays, les stations encore sans logo avec leur identifiant. L'image peut être
+déposée dans le dossier `logos/` de ce dépôt (PNG, JPEG ou WebP carré, au moins
+128 × 128). Prise en compte à la prochaine exécution du workflow (ou en la lançant à
+la main).

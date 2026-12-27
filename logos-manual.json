@@ -1,0 +1,4 @@
+{
+  "_aide": "Logos choisis à la main, prioritaires sur tout le reste. Clé : identifiant (uuid) Radio Browser de la station, donné dans le rapport du workflow « Index des logos » du dépôt radio-globe. Valeur : adresse d'une image PNG, JPEG ou WebP carrée, d'au moins 128 × 128 (par exemple une image déposée dans le dossier logos/ de ce dépôt : https://nidhalmouldi.github.io/mawja/logos/nom.png). Pris en compte à la prochaine exécution du workflow.",
+  "logos": {}
+}
