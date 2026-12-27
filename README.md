@@ -54,7 +54,10 @@ L'app complète avec `logos.json`, qu'elle lit à chaque lancement :
 - `logos.json` : **généré**, ne pas modifier à la main. Le workflow « Index des
   logos » du dépôt de l'app le reconstruit chaque lundi : pour chaque station
   populaire dont le logo est absent, mort ou flou, il récupère celui de son site
-  (icône d'écran d'accueil, sinon image de partage).
+  (icônes, logo de l'en-tête, image de partage), sinon le favicon connu de Google,
+  sinon le logo de son article Wikipédia.
+- `logos/auto/` : **généré**, copies carrées (PNG 256 × 256) des logos trouvés,
+  référencées par `logos.json`.
 - `logos-manual.json` : logos choisis **à la main**, toujours prioritaires.
 
 ```json
